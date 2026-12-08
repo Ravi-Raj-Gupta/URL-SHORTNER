@@ -4,7 +4,7 @@ export const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:3
 
 const axiosInstance = axios.create({
     baseURL: API_BASE_URL,
-    timeout:10000, //10s
+    timeout:60000, //60s (allows Render free-tier cold starts)
     withCredentials:true
 })
 

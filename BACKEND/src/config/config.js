@@ -1,7 +1,10 @@
 
-export const cookieOptions = {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "Lax",
-    maxAge: 1000 * 60 * 60, // 5 minutes
+export const getCookieOptions = () => {
+    const isHttps = process.env.NODE_ENV === "production" || process.env.APP_URL?.startsWith("https://");
+    return {
+        httpOnly: true,
+        secure: isHttps,
+        sameSite: isHttps ? "none" : "Lax",
+        maxAge: 1000 * 60 * 60, // 1 hour
+    };
 }
